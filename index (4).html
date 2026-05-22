@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luxury Lane Fancy Store</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #fff0f5;
+      color: #333;
+    }
+
+    nav {
+      background: #ffb6c1;
+      padding: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+    }
+
+    nav h1 {
+      color: #c2185b;
+    }
+
+    nav ul {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+    }
+
+    nav ul li {
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      padding: 60px 20px;
+      gap: 40px;
+    }
+
+    .hero-text {
+      max-width: 500px;
+    }
+
+    .hero-text h2 {
+      font-size: 48px;
+      color: #c2185b;
+      margin-bottom: 20px;
+    }
+
+    .hero-text p {
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .hero img {
+      width: 400px;
+      border-radius: 20px;
+    }
+
+    .btn {
+      background: #c2185b;
+      color: white;
+      padding: 12px 25px;
+      border: none;
+      border-radius: 10px;
+      margin-top: 20px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+
+    .section-title {
+      text-align: center;
+      font-size: 36px;
+      color: #c2185b;
+      margin: 40px 0;
+    }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .feature-box {
+      background: #ffdce5;
+      padding: 25px;
+      border-radius: 20px;
+      text-align: center;
+    }
+
+    .upload-section {
+      background: white;
+      margin: 40px auto;
+      max-width: 600px;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    .upload-section input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+
+    .product-card {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+      padding-bottom: 20px;
+    }
+
+    .product-card img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+    }
+
+    .product-card h3 {
+      margin: 15px 0 10px;
+    }
+
+    .price {
+      color: #c2185b;
+      font-weight: bold;
+      font-size: 18px;
+    }
+
+    footer {
+      background: #c2185b;
+      color: white;
+      text-align: center;
+      padding: 30px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <nav>
+    <h1>Luxury Lane</h1>
+
+    <ul>
+      <li>Home</li>
+      <li>Products</li>
+      <li>Gift Box</li>
+      <li>Contact</li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Smart Fancy Store Using IT</h2>
+
+      <p>
+        A modern fancy store website with AI recommendations,
+        smart product management, trend analysis, and online shopping features.
+      </p>
+
+      <button class="btn">Explore Products</button>
+    </div>
+
+    <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='500' height='350'%3E%3Crect width='100%25' height='100%25' fill='%23ffb6c1'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='32' fill='%23c2185b'%3EFancy Store%3C/text%3E%3C/svg%3E" alt="Fashion">
+  </section>
+
+  <h2 class="section-title">Business Features</h2>
+
+  <section class="features">
+    <div class="feature-box">
+      <h3>AI Recommendations</h3>
+      <p>Suggests matching accessories for customers.</p>
+    </div>
+
+    <div class="feature-box">
+      <h3>Virtual Try-On</h3>
+      <p>Customers can try products virtually.</p>
+    </div>
+
+    <div class="feature-box">
+      <h3>Gift Builder</h3>
+      <p>Create personalized gift boxes.</p>
+    </div>
+
+    <div class="feature-box">
+      <h3>Trend Analysis</h3>
+      <p>Predicts trending products during festivals.</p>
+    </div>
+  </section>
+
+  <h2 class="section-title">Upload Products</h2>
+
+  <section class="upload-section">
+    <input type="text" id="productName" placeholder="Enter Product Name">
+
+    <input type="number" id="productPrice" placeholder="Enter Product Price">
+
+    <input type="file" id="productImage" accept="image/*">
+
+    <button class="btn" onclick="uploadProduct()">Upload Product</button>
+  </section>
+
+  <h2 class="section-title">Trending Products</h2>
+
+  <section class="products" id="productContainer">
+
+    <div class="product-card">
+      <div style="height:250px; display:flex; align-items:center; justify-content:center; background:#ffdce5; font-size:28px; color:#c2185b; font-weight:bold;">
+        Product Image
+      </div>
+      <h3>Pearl Earrings</h3>
+      <p class="price">₹499</p>
+      <button class="btn">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <div style="height:250px; display:flex; align-items:center; justify-content:center; background:#ffdce5; font-size:28px; color:#c2185b; font-weight:bold;">
+        Product Image
+      </div>
+      <h3>Pearl Earrings</h3>
+      <p class="price">₹499</p>
+      <button class="btn">Add to Cart</button>
+    </div>
+
+  </section>
+
+  <footer>
+    <h2>Luxury Lane</h2>
+    <p>Smart Fancy Store Using Information Technology</p>
+  </footer>
+
+  <script>
+    function uploadProduct() {
+      const name = document.getElementById('productName').value;
+      const price = document.getElementById('productPrice').value;
+      const imageInput = document.getElementById('productImage');
+
+      if (!name || !price || !imageInput.files[0]) {
+        alert('Please enter all details');
+        return;
+      }
+
+      const imageURL = URL.createObjectURL(imageInput.files[0]);
+
+      const productCard = document.createElement('div');
+      productCard.classList.add('product-card');
+
+      productCard.innerHTML = `
+        <img src="${imageURL}">
+        <h3>${name}</h3>
+        <p class="price">₹${price}</p>
+        <button class="btn">Add to Cart</button>
+      `;
+
+      document.getElementById('productContainer').appendChild(productCard);
+
+      document.getElementById('productName').value = '';
+      document.getElementById('productPrice').value = '';
+      document.getElementById('productImage').value = '';
+    }
+  </script>
+
+</body>
+</html>
